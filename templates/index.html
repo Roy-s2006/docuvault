@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuVault</title>
+  </head>
+  <body>
+    <h1>Welcome to DocuVault!</h1>
+
+    <p>Your personal document management system.</p>
+
+    <h3>Organize. Secure. Access.</h3>
+
+    <hr />
+
+    <h2>Get Started</h2>
+
+    <a href="{{ url_for('register') }}">
+      <button>Create Account</button>
+    </a>
+
+    <a href="{{ url_for('login') }}">
+      <button>Login</button>
+    </a>
+  </body>
+</html>
