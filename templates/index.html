@@ -1,27 +1,75 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DocuVault</title>
-  </head>
-  <body>
-    <h1>Welcome to DocuVault!</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuVault | Your Documents, Organized</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/docuvault-auth.css') }}">
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">D</span><span>Docu<span>Vault</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="{{ url_for('home') }}">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-outline-light btn-small" href="{{ url_for('login') }}">Login</a>
+      <a class="btn btn-primary btn-small" href="{{ url_for('register') }}">Create account</a>
+    </div>
+  </header>
 
-    <p>Your personal document management system.</p>
+  <main>
+    <section class="hero" id="about">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL DIGITAL WORKSPACE</span>
+        <h1>All your documents.<br><span>One secure place.</span></h1>
+        <p class="hero-description">Keep your important files organized, easy to find, and ready whenever you need them.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-large" href="{{ url_for('register') }}">Create your free account <span>→</span></a>
+          <a class="btn btn-outline-light btn-large" href="{{ url_for('login') }}">Sign in</a>
+        </div>
+        <div class="hero-points">
+          <span><i>✓</i> Simple organization</span>
+          <span><i>✓</i> Quick access</span>
+          <span><i>✓</i> Your own workspace</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-file file-pdf"><b>PDF</b><span>Report.pdf</span></div>
+        <div class="floating-file file-image"><b>IMG</b><span>Photo.png</span></div>
+        <div class="folder-illustration">
+          <div class="folder-tab"></div>
+          <div class="folder-front"><div class="cloud-icon">↑</div><strong>Your files</strong><small>Safe and organized</small></div>
+        </div>
+        <div class="art-caption"><span class="caption-check">✓</span><span><b>Everything in its place</b><small>Your documents, neatly organized</small></span></div>
+      </div>
+    </section>
 
-    <h3>Organize. Secure. Access.</h3>
+    <section class="features-section" id="features">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-dark">MADE TO KEEP THINGS SIMPLE</span>
+        <h2>A better way to manage <span>your files.</span></h2>
+        <p>Spend less time searching and more time getting things done.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon icon-teal">⌑</div><h3>Organized storage</h3><p>Group documents into categories that make sense to you.</p></article>
+        <article class="feature-card"><div class="feature-icon icon-purple">⌕</div><h3>Find things faster</h3><p>Search your documents and get to the file you need.</p></article>
+        <article class="feature-card"><div class="feature-icon icon-blue">↗</div><h3>Easy access</h3><p>Preview, download, and manage your files from one place.</p></article>
+        <article class="feature-card"><div class="feature-icon icon-orange">♢</div><h3>Your own space</h3><p>Sign in to a personal workspace for your documents.</p></article>
+      </div>
+    </section>
 
-    <hr />
-
-    <h2>Get Started</h2>
-
-    <a href="{{ url_for('register') }}">
-      <button>Create Account</button>
-    </a>
-
-    <a href="{{ url_for('login') }}">
-      <button>Login</button>
-    </a>
-  </body>
+    <section class="bottom-cta">
+      <div><span class="cta-kicker">READY WHEN YOU ARE</span><h2>Bring a little order to your documents.</h2><p>Create your DocuVault account and get started.</p></div>
+      <a class="btn btn-primary btn-large" href="{{ url_for('register') }}">Get started <span>→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand brand-footer" href="{{ url_for('home') }}"><span class="brand-mark">D</span><span>Docu<span>Vault</span></span></a><p>Organize. Secure. Access.</p><small>© DocuVault</small></footer>
+</body>
 </html>

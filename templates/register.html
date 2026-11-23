@@ -1,44 +1,64 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Register | DocuVault</title>
-  </head>
-  <body>
-    <h1>Create Your Account</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | DocuVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/docuvault-auth.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <aside class="auth-aside register-aside">
+      <a class="brand brand-light" href="{{ url_for('home') }}"><span class="brand-mark">D</span><span>Docu<span>Vault</span></span></a>
+      <div class="aside-message">
+        <span class="eyebrow">MAKE SPACE FOR CLARITY</span>
+        <h1>One home for<br><span>all your important files.</span></h1>
+        <p>Create your account and bring your documents together in a workspace that is simple to use.</p>
+      </div>
+      <div class="aside-graphic" aria-hidden="true"><div class="graphic-folder"><span>✓</span></div><div class="graphic-doc doc-one"></div><div class="graphic-doc doc-two"></div><div class="graphic-spark">✦</div></div>
+      <div class="aside-footer">A fresh start for your files.</div>
+    </aside>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% for category, message in messages %}
-        <p>{{ message }}</p>
-      {% endfor %}
-    {% endwith %}
+    <section class="auth-main">
+      <div class="auth-form-wrap register-form-wrap">
+        <a class="back-link" href="{{ url_for('home') }}">← <span>Back to home</span></a>
+        <div class="form-heading"><span class="eyebrow eyebrow-dark">GET STARTED FOR FREE</span><h2>Create your <span>account.</span></h2><p>Just a few details to set up your DocuVault.</p></div>
 
-    <form method="POST">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-list">
+              {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
 
-      <p>
-        <label>Full Name</label><br />
-        <input type="text" name="name" required />
-      </p>
-
-      <p>
-        <label>Email</label><br />
-        <input type="email" name="email" required />
-      </p>
-
-      <p>
-        <label>Password</label><br />
-        <input type="password" name="password" minlength="8" required />
-      </p>
-
-      <button type="submit">Register</button>
-    </form>
-
-    <p>
-      Already have an account?
-      <a href="{{ url_for('login') }}">Login</a>
-    </p>
-
-    <a href="{{ url_for('home') }}">Back to Home</a>
-  </body>
+        <form method="POST" class="auth-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="form-field"><label for="name">Full name</label><input id="name" type="text" name="name" placeholder="Your full name" autocomplete="name" required></div>
+          <div class="form-field"><label for="email">Email address</label><input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required></div>
+          <div class="form-field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-target="password" aria-label="Show password">Show</button></div><small class="field-hint">Use at least 8 characters.</small></div>
+          <button class="btn btn-primary btn-submit" type="submit">Create my account <span>→</span></button>
+        </form>
+        <div class="auth-switch"><span>Already have an account?</span> <a href="{{ url_for('login') }}">Login</a></div>
+        <div class="secure-note"><span>✦</span> Your personal document space starts here.</div>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll(".password-toggle").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const field = document.getElementById(button.dataset.target);
+        const showing = field.type === "text";
+        field.type = showing ? "password" : "text";
+        button.textContent = showing ? "Show" : "Hide";
+        button.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      });
+    });
+  </script>
+</body>
 </html>
